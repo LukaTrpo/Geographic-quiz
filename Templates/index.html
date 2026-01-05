@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="/static/CSS/style.css">
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <div class="top-bar">
+        <h1>Geography Quiz</h1>
+    </div>    
+
+    <div class="main">  <!--Sredinski del bo bolj dinamičen za razliko od drugih dveh škatel-->
+        <h3>{{question}}</h3> <!--Trenutno izdelujemo grafični vmesnik, zato še nismo avtomatizirali.-->
+        
+        {% if result %}  <!--Če obstaja result (oziroma če je v njej kaj napisano), potem ga prikažemo v h3 tag-u-->
+
+            {% if result == "Correct!" %}
+                <h3 style="color: green;">{{result}}</h3>  <!--Inline css za barvo glede na pravilnost-->
+            {% else %}
+                <h3 style="color:red;">{{result}}</h3>
+            {% endif %}
+        {% endif %}
+
+        <form action="/" method="post">  <!--metoda post - pošiljamo na strežnik...Z enim handlerjem rešimo stvar -->
+            <input type="text" placeholder="Enter your answer..." name="answer" required>
+            <input type="hidden" name="correct_answer" value="{{correct_answer}}"> <!--skriti podatki, da jih ne izgubimo--> 
+            <button type="submit">Submit</button>
+        </form> <!--Na podlagi "name" dostopamo do form-a prek pyhon-a-->
+    
+    </div>
+
+    <div class="footer">
+        <p>Created by Luka</p>
+    </div>
+
+</div>
+    
+    
+</body>
+</html>
